@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Market Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📈 Stock Market Tracker</h1>
+    <p>Your one-stop platform for live stock data and insights.</p>
+  </header>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <input type="text" id="stockSymbol" placeholder="Enter stock symbol e.g. AAPL">
+    <button onclick="getStockData()">Get Stock Price</button>
+  </section>
+
+  <!-- Stock Result -->
+  <section id="result" class="result-section">
+    <h2>Stock Data</h2>
+    <div id="stockData"></div>
+  </section>
+
+  <!-- Live News Feed -->
+  <section class="news-ticker">
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>📢 Breaking: Apple releases new product update... </span>
+        <span>📢 Tesla shares surge after earnings report... </span>
+        <span>📢 Amazon expands into new markets... </span>
+        <span>📢 Microsoft announces AI-driven services... </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>About This Platform</h2>
+    <p>
+      This platform fetches **real-time stock prices** from Alpha Vantage API,
+      stores them securely in AWS DynamoDB, and provides easy access via
+      a serverless backend built with AWS Lambda and API Gateway.
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+	

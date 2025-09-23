@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+*.pem
+.env
+
+# Build packages
+build/
+lambda/*/node_modules/
+lambda/*/package-lock.json
