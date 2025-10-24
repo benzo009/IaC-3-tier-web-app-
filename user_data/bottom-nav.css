@@ -1,0 +1,126 @@
+/* main.css - floating nav + page background + small overrides */
+
+/* Army / military background color */
+:root {
+--army-bg: #4b5320; /* olive-drab */
+--nav-height: 72px;
+--glass-bg: rgba(255,255,255,0.06);
+}
+
+html, body {
+height: 100%;
+}
+
+
+
+/* small glass styling helper (so your existing floating card sections blend) */
+.floating {
+background: rgba(255,255,255,0.03);
+backdrop-filter: blur(6px);
+border-radius: 10px;
+padding: 1rem;
+}
+
+/* ensure headings remain readable */
+h1, h2 {
+margin: 0 0 0.6rem 0;
+line-height: 1.15;
+}
+
+/* spacing for sections */
+section {
+padding: 1.8rem 1rem;
+}
+
+/* make sure anchored sections aren't cut off when using anchor links */
+section[id] {
+scroll-margin-top: 24px;
+}
+
+/* ----- Floating bottom navigation ----- */
+.bottom-nav {
+--w: 92%;
+position: fixed;
+bottom: 16px;
+left: 50%;
+transform: translateX(-50%);
+width: var(--w);
+max-width: 420px;
+height: var(--nav-height);
+background: var(--glass-bg);
+backdrop-filter: blur(12px);
+border-radius: 36px;
+display: flex;
+align-items: center;
+justify-content: space-around;
+padding: 8px 14px;
+box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+z-index: 99999;
+}
+
+/* nav item (icon + label) */
+.bottom-nav .nav-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+color: #fff;
+text-decoration: none;
+font-size: 0.78rem;
+width: 70px;
+text-align: center;
+opacity: 0.95;
+transition: transform .15s ease, opacity .15s ease;
+}
+
+/* use the outline approach for focus (accessibility) */
+.bottom-nav .nav-item:focus {
+outline: 2px solid rgba(255,255,255,0.12);
+outline-offset: 4px;
+border-radius: 8px;
+}
+
+.bottom-nav .nav-item i {
+font-size: 1.15rem;
+line-height: 1;
+}
+
+/* hover & active */
+.bottom-nav .nav-item:hover {
+transform: translateY(-4px);
+opacity: 1;
+}
+
+.bottom-nav .nav-item.active {
+color: #fff;
+font-weight: 700;
+transform: translateY(-6px);
+}
+
+/* small screens tweaks */
+@media (max-width: 480px) {
+.bottom-nav {
+--w: 76%;
+height: 64px;
+border-radius: 28px;
+padding: 4px 8px;
+}
+
+.bottom-nav .nav-item {
+width: 64px;
+font-size: 0.7rem;
+}
+
+.bottom-nav .nav-item i {
+font-size: 1rem;
+}
+}
+
+/* minor override for your existing search button when preventing default */
+#search-form button {
+cursor: pointer;
+}
+
+/* debug helper (remove if you don't need) */
+/* .bottom-nav { outline: 1px solid rgba(255,255,255,0.02); } */
+	

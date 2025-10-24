@@ -1,9 +1,11 @@
 # Schedule rule - invoke ingest Lambda
 resource "aws_cloudwatch_event_rule" "ingest_sched" {
-  name                = "stock-ingest-schedule"
-  description         = "Invoke ingest Lambda every 5 minute"
-  schedule_expression = "rate(5 minute)"
+  name                = "stock-data-schedule"
+  description         = "Triggers Lambda to fetch and store stock data periodically"
+  schedule_expression = "rate(60 minutes)"
 }
+
+
 
 resource "aws_cloudwatch_event_target" "ingest_target" {
   rule      = aws_cloudwatch_event_rule.ingest_sched.name

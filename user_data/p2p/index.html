@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P2P Trades - Stock Market Tracker</title>
+  <link rel="stylesheet" href="../home-style.css">
+  <link rel="stylesheet" href="p2p-style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>Stock Market P2P</h1>
+    </div>
+  </header>
+
+  <main class="p2p-page">
+    <div class="p2p-disclaimer" role="status" aria-live="polite">
+      ⚠️ Under construction
+    </div>
+
+    <div class="p2p-tabs">
+      <button id="tab-buy" class="tab active" type="button">Buy</button>
+      <button id="tab-sell" class="tab" type="button">Sell</button>
+    </div>
+
+    <div class="p2p-grid">
+      <div class="p2p-left">
+        <div class="panel form-panel">
+          <!-- BUY form -->
+          <form id="buy-form" class="role-form" novalidate>
+            <h2 class="big">Buy</h2>
+            <div class="form-row">
+              <label for="buyer-address">Buyer Address</label>
+              <input id="buyer-address" name="buyerAddress" placeholder="0x..." />
+            </div>
+
+            <div class="two-col">
+              <div class="form-row">
+                <label for="buy-amount">Amount (asset)</label>
+                <input id="buy-amount" type="number" step="any" min="0" placeholder="e.g. 0.5" />
+              </div>
+              <div class="form-row">
+                <label for="buy-denom">Asset</label>
+                <select id="buy-denom">
+                  <option>BTC</option><option>ETH</option><option>USDT</option><option>USD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="buy-receive-currency">Pay In (currency)</label>
+              <select id="buy-receive-currency">
+                <option>USD</option><option>EUR</option><option>NGN</option><option>GBP</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="form-row">
+                <label for="buyer-email">Email</label>
+                <input id="buyer-email" type="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-row">
+                <label for="buyer-phone">Phone</label>
+                <input id="buyer-phone" type="tel" placeholder="+1 555 555 5555" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="buyer-payment-mode">Payment method</label>
+              <select id="buyer-payment-mode" class="payment-mode">
+                <option value="">Select method</option>
+                <option value="bank">Bank Transfer</option>
+                <option value="mobile">Mobile Money</option>
+                <option value="paypal">PayPal</option>
+                <option value="crypto">Crypto Wallet</option>
+              </select>
+            </div>
+
+            <div id="buyer-payment-fields" class="payment-fields hidden">
+              <div class="form-row">
+                <label for="buyer-account-name">Account name</label>
+                <input id="buyer-account-name" />
+              </div>
+              <div class="form-row">
+                <label for="buyer-account-number">Account number / identifier</label>
+                <input id="buyer-account-number" />
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <div>
+                <label>Amount to Pay</label>
+                <div id="buy-converted" class="converted">—</div>
+              </div>
+              <div class="actions">
+                <button id="buy-submit" type="button" class="btn btn-green">Buy</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- SELL form -->
+          <form id="sell-form" class="role-form hidden" novalidate>
+            <h2 class="big">Sell</h2>
+            <div class="form-row">
+              <label for="seller-address">Seller Address</label>
+              <input id="seller-address" name="sellerAddress" placeholder="0x..." />
+            </div>
+
+            <div class="two-col">
+              <div class="form-row">
+                <label for="sell-amount">Amount (asset)</label>
+                <input id="sell-amount" type="number" step="any" min="0" placeholder="e.g. 0.5" />
+              </div>
+              <div class="form-row">
+                <label for="sell-denom">Asset</label>
+                <select id="sell-denom">
+                  <option>BTC</option><option>ETH</option><option>USDT</option><option>USD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="sell-receive-currency">Receive Currency</label>
+              <select id="sell-receive-currency">
+                <option>USD</option><option>EUR</option><option>NGN</option><option>GBP</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="form-row">
+                <label for="seller-email">Email</label>
+                <input id="seller-email" type="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-row">
+                <label for="seller-phone">Phone</label>
+                <input id="seller-phone" type="tel" placeholder="+1 555 555 5555" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="seller-payment-mode">Payment method</label>
+              <select id="seller-payment-mode" class="payment-mode">
+                <option value="">Select method</option>
+                <option value="bank">Bank Transfer</option>
+                <option value="mobile">Mobile Money</option>
+                <option value="paypal">PayPal</option>
+                <option value="crypto">Crypto Wallet</option>
+              </select>
+            </div>
+
+            <div id="seller-payment-fields" class="payment-fields hidden">
+              <div class="form-row">
+                <label for="seller-account-name">Account name</label>
+                <input id="seller-account-name" />
+              </div>
+              <div class="form-row">
+                <label for="seller-account-number">Account number / identifier</label>
+                <input id="seller-account-number" />
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <div>
+                <label>Amount to Receive</label>
+                <div id="sell-converted" class="converted">—</div>
+              </div>
+              <div class="actions">
+                <button id="sell-submit" type="button" class="btn btn-red">Sell</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel info-panel">
+          <div class="panel-header"><h3>Notes</h3></div>
+          <ul>
+            <li>Fill sender/receiver and amount.</li>
+            <li>A colorful receipt will be shown and downloadable after confirmation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="panel right-panel">
+        <div class="panel-block">
+          <h3>Quick Calculator</h3>
+          <p class="muted">Illustrative rates — replace with live data in backend.</p>
+          <div class="rates">
+            <div>1 BTC ≈ <strong id="rate-btc">30,000 USD</strong></div>
+            <div>1 ETH ≈ <strong id="rate-eth">1,900 USD</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h3>Recent Trades (local)</h3>
+          <ul id="recent-list" class="recent-list"></ul>
+        </div>
+
+        <div class="panel-block">
+          <h3>Receipt</h3>
+          <div id="receipt-preview" class="receipt-preview">No receipt</div>
+          <div class="panel-actions">
+            <button id="download-last" class="btn btn-ghost" disabled>Download last</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- confirmation modal -->
+  <div id="confirm-modal" class="confirm-modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="confirm-card">
+      <div id="confirm-summary">Confirm trade</div>
+      <div class="confirm-actions">
+        <button id="confirm-no" class="btn btn-ghost">Cancel</button>
+        <button id="confirm-yes" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- receipt modal (glass, bright header) -->
+  <div id="receipt-modal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <div class="receipt-title">Stock Market P2P</div>
+        <button id="receipt-close" class="btn btn-ghost">Close</button>
+      </div>
+      <div id="receipt-body" class="receipt-body"></div>
+      <div class="receipt-actions">
+        <button id="receipt-download" class="btn btn-primary">Download</button>
+      </div>
+    </div>
+  </div>
+
+  // ...existing code...
+  <!-- confirmation modal -->
+  <div id="confirm-modal" class="confirm-modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="confirm-card">
+-      <div id="confirm-summary">Confirm trade</div>
+-      <div class="confirm-actions">
+-        <button id="confirm-no" class="btn btn-ghost">Cancel</button>
+-        <button id="confirm-yes" class="btn btn-primary">Confirm</button>
+-      </div>
++      <div id="confirm-summary" class="confirm-summary">Confirm trade</div>
++      <div id="confirm-body" class="confirm-body" style="margin-top:12px;"></div>
++      <div class="confirm-actions" style="margin-top:12px;">
++        <button id="confirm-no" class="btn btn-ghost">Cancel</button>
++        <button id="confirm-yes" class="btn btn-primary">Confirm</button>
++      </div>
+    </div>
+  </div>
+
+  <script src="p2p.js"></script>
+</body>
+</html>

@@ -12,22 +12,22 @@ resource "aws_security_group" "frontend_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
- ingress {
+  ingress {
     description = "Allow SSH from anywhere"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]   # ⚠️ open to all - restrict to your IP for better security
+    cidr_blocks = ["0.0.0.0/0"] # ⚠️ open to all - restrict to your IP for better security
   }
 
-   ingress {
+  ingress {
     description = "Allow HTTPS from anywhere"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]   # open to everyone (for public web traffic)
+    cidr_blocks = ["0.0.0.0/0"] # open to everyone (for public web traffic)
   }
-  
+
   egress {
     from_port   = 0
     to_port     = 0
@@ -40,22 +40,24 @@ resource "aws_security_group" "frontend_sg" {
 resource "aws_launch_template" "frontend_lt" {
   name_prefix   = "frontend-lt-"
   image_id      = data.aws_ami.amazon_linux.id
-  instance_type = "t2.micro"
+  instance_type = var.instance_type
 
-  user_data = filebase64("${path.module}/user_data.sh")
+
 
   vpc_security_group_ids = [aws_security_group.frontend_sg.id]
 }
 
 # Auto Scaling Group
 resource "aws_autoscaling_group" "frontend_asg" {
-  desired_capacity     = 2
-  max_size             = 5
-  min_size             = 1
-  vpc_zone_identifier  = aws_subnet.public[*].id
+
+  desired_capacity    = 2
+  max_size            = 5
+  min_size            = 2
+  vpc_zone_identifier = aws_subnet.public[*].id
   launch_template {
     id      = aws_launch_template.frontend_lt.id
     version = "$Latest"
+
   }
 
   tag {
@@ -84,8 +86,8 @@ resource "aws_lb_target_group" "frontend_tg" {
 
 # Attach ASG to Target Group
 resource "aws_autoscaling_attachment" "asg_attachment" {
-autoscaling_group_name = aws_autoscaling_group.frontend_asg.id
-lb_target_group_arn   = aws_lb_target_group.frontend_tg.arn
+  autoscaling_group_name = aws_autoscaling_group.frontend_asg.id
+  lb_target_group_arn    = aws_lb_target_group.frontend_tg.arn
 }
 
 # Listener
@@ -101,19 +103,3 @@ resource "aws_lb_listener" "frontend_listener" {
 }
 
 
-
-
-resource "aws_instance" "frontend" {
-ami = data.aws_ami.amazon_linux.id
-instance_type =  t2.micro
-subnet_id = aws_subnet.public_subnet.id 
-vpc_security_group_ids = [aws_security_group.frontend_sg.id]
-associate_public_ip_address = true
-key_name = var.key_pair
-
-user_data = file("${path.module}/user_data/user_data.sh")
-
-tags = {
-Name = "frontend-server"
-}
-}

@@ -1,29 +1,69 @@
 #!/bin/bash
-# Update & install Apache
-yum update -y
-yum install -y httpd
+# ----------------------------------------------------------
+# EC2 User Data Script for Frontend Deployment
+# ----------------------------------------------------------
 
-# Start Apache
+# Update and install Apache
+yum update -y
+yum install -y httpd -y
+
+# Enable and start Apache
 systemctl enable httpd
 systemctl start httpd
 
-# Serve frontend
+# Clean web root
 rm -rf /var/www/html/*
 mkdir -p /var/www/html
 
-# Copy frontend files from Terraform
-cat << 'EOF' > /var/www/html/index.html
-${file("${path.module}/user_data/index.html")}
+# ----------------------------------------------------------
+# Write website files (Terraform injects actual content)
+# ----------------------------------------------------------
+
+# HTML
+cat > /var/www/html/index.html <<'EOF'
+${index_html}
 EOF
 
-cat << 'EOF' > /var/www/html/style.css
-${file("${path.module}/user_data/style.css")}
+# CSS Files
+cat > /var/www/html/home-style.css <<'EOF'
+${home_style}
 EOF
 
-cat << 'EOF' > /var/www/html/script.js
-${file("${path.module}/user_data/script.js")}
+cat > /var/www/html/chart-style.css <<'EOF'
+${chart_style}
 EOF
 
-# Fix permissions
-chmod -R 755 /var/www/html
+cat > /var/www/html/news-style.css <<'EOF'
+${news_style}
+EOF
+
+cat > /var/www/html/newsletter.css <<'EOF'
+${newsletter_style}
+EOF
+
+# JS Files
+cat > /var/www/html/home-script.js <<'EOF'
+${home_script}
+EOF
+
+cat > /var/www/html/chart-script.js <<'EOF'
+${chart_script}
+EOF
+
+cat > /var/www/html/news-flash-script.js <<'EOF'
+${news_flash_script}
+EOF
+
+cat > /var/www/html/newsletter.js <<'EOF'
+${newsletter_script}
+EOF
+
+# ----------------------------------------------------------
+# Set permissions and restart Apache
+# ----------------------------------------------------------
 chown -R apache:apache /var/www/html
+chmod -R 755 /var/www/html
+systemctl restart httpd
+
+echo "✅ Frontend deployed successfully on $(date)" > /var/log/deploy.log
+	
